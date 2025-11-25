@@ -1,0 +1,339 @@
+:root{
+  --bg:#0a0610;
+  --panel:#110a19;
+  --ink:#ffffff;
+  --accent:#ff0033;
+  --accent2:#ffcc00;
+  --muted:#aaa;
+}
+
+/* ===== Base ===== */
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #2b0c16, #000);
+  color: var(--ink);
+  font-family: Impact, system-ui, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #ff0000;
+  text-shadow: 0 0 10px #f00;
+  letter-spacing: 1px;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* ====== SLOT MACHINE CONTAINER ====== */
+.slot {
+  background: radial-gradient(circle at top, #15000a, #000);
+  border: 4px solid #300;
+  border-radius: 22px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 20px auto;
+  box-shadow:
+    inset 0 0 50px rgba(0,0,0,0.9),
+    0 0 25px rgba(255,0,0,0.35);
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* ====== INDIVIDUAL REELS ====== */
+.reel {
+  background: linear-gradient(#ffffff, #e5e5e5);
+  height: 150px;
+  border-radius: 18px;
+  border: 4px solid black;
+  box-shadow:
+    0 0 0 4px #ffea00,
+    inset 0 0 18px rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(16px,1.7vw,22px);
+  font-weight: 900;
+  color: #000;
+  text-transform: uppercase;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Fake gloss effect ===== */
+.reel::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.25),
+    rgba(255,255,255,0.05) 50%,
+    rgba(0,0,0,0.2)
+  );
+  pointer-events:none;
+}
+
+/* ===== Inner glow ===== */
+.reel::after {
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.7);
+  pointer-events:none;
+}
+
+/* ===== Controls block ===== */
+.controls {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* ===== Buttons style update ===== */
+.controls button {
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* ===== Result display ===== */
+.result {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255,0,0,0.3);
+}
+
+/* ===== Spin animation (slot feel) ===== */
+.spin {
+  animation: spinSlot 0.35s cubic-bezier(.1,.7,.1,1);
+}
+
+@keyframes spinSlot {
+  0%   { transform: translateY(-14px) scale(1.05); filter: blur(1px); }
+  50%  { transform: translateY(6px)  scale(0.98); filter: blur(0.5px); }
+  100% { transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* ===== Boutons ===== */
+
+button {
+  margin: 10px;
+  padding: 14px 20px;
+  font-weight: 900;
+  border-radius: 14px;
+  border: 0;
+  background: var(--accent2);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #aa8800, 0 10px 25px rgba(0,0,0,0.5);
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 4px 0 #aa8800, 0 6px 15px rgba(0,0,0,0.6);
+}
+
+/* ===== Animation spin ===== */
+
+.spin {
+  animation: spin 0.25s linear;
+}
+
+@keyframes spin {
+  0% { transform: translateY(-8px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ====== OPTIONS / JSON PANEL (améliorations) ====== */
+
+details {
+  margin: 30px auto 10px auto;
+  max-width: 1000px;
+  border: 2px solid #300;
+  border-radius: 16px;
+  background: radial-gradient(circle at top, #12000a, #000);
+  box-shadow: inset 0 0 30px #000, 0 0 30px rgba(255,0,0,0.2);
+  overflow: hidden;
+}
+
+summary {
+  background: linear-gradient(90deg, #2a000f, #140008);
+  padding: 16px 20px;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  border-bottom: 2px solid #300;
+  text-align: left;
+}
+
+.panel {
+  padding: 20px;
+}
+
+/* Columns */
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* Labels */
+
+label {
+  display: block;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--accent2);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+/* Textareas */
+
+textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  background: #050505;
+  color: #00ffff;
+  border-radius: 14px;
+  border: 2px solid #333;
+  padding: 12px 14px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 2px rgba(255,204,0,0.2), inset 0 0 15px #000;
+}
+
+/* Buttons row inside options */
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.panel button {
+  min-width: 180px;
+  padding: 16px 24px;
+  font-size: 15px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 700px) {
+  #slot {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== ULTRA PUTACLIC MODE ========== */
+
+.slot.jackpot {
+  animation: jackpotPulse 0.8s infinite alternate;
+  box-shadow: 0 0 40px red, inset 0 0 40px black;
+}
+
+@keyframes jackpotPulse {
+  0% { box-shadow: 0 0 20px red, inset 0 0 20px black; }
+  100% { box-shadow: 0 0 60px yellow, inset 0 0 40px black; }
+}
+
+.reel.jackpot {
+  animation: glowFlash 0.3s infinite alternate;
+}
+
+@keyframes glowFlash {
+  0% { box-shadow: 0 0 0 4px yellow, 0 0 10px red, inset 0 0 15px black; }
+  100% { box-shadow: 0 0 0 4px red, 0 0 20px yellow, inset 0 0 20px black; }
+}
+
+.controls button.jackpot {
+  animation: shake 0.15s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translateX(-1px); }
+  50% { transform: translateX(2px); }
+  100% { transform: translateX(-1px); }
+}
+
+/* Fake lightning background effect */
+
+body.jackpot {
+  background:
+    radial-gradient(circle at center, rgba(255,0,0,0.2), transparent 60%),
+    radial-gradient(circle at top, #2b0c16, #000);
+}
+
+/* ===== VOICE MODES VISUELS ===== */
+
+/* CINEMA : chaud, profond */
+body.voice-cinema {
+  background: radial-gradient(circle at center, #3b0000, #000);
+}
+
+/* ROBOT : néon froid */
+body.voice-robot {
+  background: radial-gradient(circle at center, #00111a, #000);
+}
+
+/* GRAVE : sombre, pulsé */
+body.voice-grave {
+  animation: gravePulse 0.6s infinite alternate;
+}
+
+@keyframes gravePulse {
+  from { background-color: #000; }
+  to   { background-color: #200000; }
+}
+
+/* GLITCH : instable */
+body.voice-glitch {
+  animation: glitchBg 0.15s infinite alternate;
+}
+
+@keyframes glitchBg {
+  0%   { background-color: #000; }
+  50%  { background-color: #002; }
+  100% { background-color: #200; }
+}
